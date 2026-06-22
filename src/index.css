@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* StudyFlow Design System – Cool Ocean */
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;        /* Icy blue-white */
+    --foreground: 215 25% 15%;        /* Deep navy charcoal */
+    
+    --card: 0 0% 100%;                /* Pure white */
+    --card-foreground: 215 25% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+    
+    --primary: 210 80% 56%;           /* Ocean Blue */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 170 55% 72%;         /* Teal / Seafoam */
+    --secondary-foreground: 170 50% 15%;
+    
+    --muted: 210 20% 93%;
+    --muted-foreground: 215 15% 45%;
+    
+    --accent: 25 90% 60%;             /* Warm Orange */
+    --accent-foreground: 25 80% 15%;
+    
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 210 25% 90%;
+    --input: 210 25% 90%;
+    --ring: 210 70% 60%;
+    
+    --radius: 1rem;
+
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 215 25% 25%;
+    --sidebar-primary: 210 80% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 25 90% 60%;
+    --sidebar-accent-foreground: 25 80% 15%;
+    --sidebar-border: 210 25% 90%;
+    --sidebar-ring: 210 70% 60%;
+  }
+
+  .dark {
+    /* Dark Ocean - deep navy with luminous accents */
+    --background: 215 25% 8%;
+    --foreground: 210 30% 92%;
+    
+    --card: 215 20% 13%;
+    --card-foreground: 210 30% 92%;
+    
+    --popover: 215 20% 13%;
+    --popover-foreground: 210 30% 92%;
+    
+    --primary: 210 85% 60%;
+    --primary-foreground: 215 30% 8%;
+    
+    --secondary: 170 50% 60%;
+    --secondary-foreground: 170 40% 10%;
+    
+    --muted: 215 20% 18%;
+    --muted-foreground: 215 15% 60%;
+    
+    --accent: 25 85% 55%;
+    --accent-foreground: 25 80% 10%;
+    
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 210 85% 60%;
+    
+    --radius: 1rem;
+
+    --sidebar-background: 215 25% 10%;
+    --sidebar-foreground: 210 25% 80%;
+    --sidebar-primary: 210 85% 60%;
+    --sidebar-primary-foreground: 215 30% 8%;
+    --sidebar-accent: 25 85% 55%;
+    --sidebar-accent-foreground: 25 80% 10%;
+    --sidebar-border: 215 20% 20%;
+    --sidebar-ring: 210 85% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    /* Cool ocean ambient background */
+    background-image: radial-gradient(ellipse at top right, hsl(210 80% 56% / 0.08), transparent 50%),
+                      radial-gradient(ellipse at bottom left, hsl(170 55% 72% / 0.10), transparent 50%);
+    background-attachment: fixed;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* ── Custom Utility Classes ─────────────────────── */
+
+@layer utilities {
+  /* Glassmorphism card effect */
+  .glass {
+    background: hsl(var(--card) / 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .glass-strong {
+    background: hsl(var(--card) / 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--border) / 0.6);
+  }
+
+  /* Glow effects */
+  .glow-blue {
+    box-shadow: 0 0 20px hsl(210 80% 56% / 0.15),
+                0 0 60px hsl(210 80% 56% / 0.05);
+  }
+
+  .glow-teal {
+    box-shadow: 0 0 20px hsl(170 55% 72% / 0.2),
+                0 0 60px hsl(170 55% 72% / 0.08);
+  }
+
+  .glow-orange {
+    box-shadow: 0 0 20px hsl(25 90% 60% / 0.15),
+                0 0 60px hsl(25 90% 60% / 0.05);
+  }
+}
+
+/* ── Animations ─────────────────────────────────── */
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 12px hsl(210 80% 56% / 0.15); }
+  50% { box-shadow: 0 0 24px hsl(210 80% 56% / 0.3); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out both;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
